@@ -75,9 +75,30 @@
      padding: 0.8em 2em;
      border-radius: 10px;
      height: 230px;
+     position: relative;
  }
 
  .rw{
     overflow-y: auto;
     height: 150px;
  }
+
+ .riwayat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.riwayat-header h2 {
+    margin: 0;
+}
+
+.riwayat-header form {
+    margin: 0;
+}
+
+.riwayat-header button {
+    width: auto;
+    margin-top: 0;
+    padding: 0.5em 1em;
+}

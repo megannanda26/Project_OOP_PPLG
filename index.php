@@ -1,6 +1,12 @@
 <?php
 session_start();
 
+if (isset($_POST['clear'])) {
+$_SESSION['data_kopi'] = [];
+header("Location: index.php");
+exit();
+}
+
 if (isset($_GET['action']) && $_GET['action'] == 'clear') {
     $_SESSION['data_kopi'] = [];
     header("Location: index.php");
@@ -301,13 +307,23 @@ if (!isset($_SESSION['data_kopi'])) {
                 ?>
             </div>
             <div class="riwayat">
-                <h2>Riwayat Transaksi</h2>
-                <a href="?action=clear">Kosongkan Riwayat</a>
+                <div class="riwayat-header">
+                    <h2>Riwayat Transaksi</h2>
+
+                    <form action="" method="post">
+                        <button type="submit" name="clear">
+                            Kosongkan Riwayat
+                        </button>
+                    </form>
+                </div>
+
                 <div class="rw">
-                    <?php if (!empty($_SESSION['data_kopi']))
+                    <?php
+                    if (!empty($_SESSION['data_kopi'])) {
                         foreach ($_SESSION['data_kopi'] as $data) {
-                            echo "<p>" . $data['date'] . " " . $data['nama'] . " R" . $data['harga'] . "</p>";
+                            echo "<p>{$data['date']} {$data['nama']} R{$data['harga']}</p>";
                         }
+                    }
                     ?>
                 </div>
             </div>
